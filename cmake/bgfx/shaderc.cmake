@@ -23,7 +23,7 @@ target_link_libraries(
 	shaderc
 	PRIVATE bx
 			bimg
-			bgfx-vertexlayout
+			bgfx # link directly to bgfx because shaderc will cause problems with redefination
 			glslang
 			spirv-opt
 			spirv-cross
@@ -59,9 +59,10 @@ elseif(WIN32)
 	set(DXCOMPILER_RUNTIME ${BGFX_DIR}/tools/bin/windows/dxcompiler.dll)
 endif()
 
-if(BGFX_AMALGAMATED)
-	target_link_libraries(shaderc PRIVATE bgfx-shader)
-endif()
+# shaderc is just linking directly to bgfx
+# if(BGFX_AMALGAMATED)
+# 	target_link_libraries(shaderc PRIVATE bgfx-shader)
+# endif()
 
 set_target_properties(
 	shaderc PROPERTIES FOLDER "bgfx/tools" #

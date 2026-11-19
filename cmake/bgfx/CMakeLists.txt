@@ -32,3 +32,4 @@ endif()
 include(shared.cmake)
 
 # include(examples.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../bgfxToolUtils.cmake) # i want this avalible

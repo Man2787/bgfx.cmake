@@ -672,6 +672,24 @@ if(TARGET bgfx::shaderc)
 				list(APPEND COMMANDS COMMAND bgfx::shaderc ${CLI})
 			endforeach()
 
+            if(ARGS_AS_HEADERS)
+                set(BULK_OUTPUT ${ARGS_OUTPUT_DIR}/${SHADER_FILE_BASENAME}.bin${HEADER_PREFIX})
+                set(CONTENTS
+                    "#pragma once\n"
+                    "#include \"glsl/${SHADER_FILE_BASENAME}.bin.h\"\n"
+                    "#include \"essl/${SHADER_FILE_BASENAME}.bin.h\"\n"
+                    "#include \"spirv/${SHADER_FILE_BASENAME}.bin.h\"\n"
+                    "#include \"dxil/${SHADER_FILE_BASENAME}.bin.h\"\n"
+                    "#if defined(_WIN32)\n"
+                    "#include \"dxbc/${SHADER_FILE_BASENAME}.bin.h\"\n"
+                    "#endif\n"
+                    "#if defined(__APPLE__)\n"
+                    "#include \"metal/${SHADER_FILE_BASENAME}.bin.h\"\n"
+                    "#endif\n"
+                )
+                file(WRITE ${BULK_OUTPUT} ${CONTENTS})
+            endif()
+
 			add_custom_command(
 				OUTPUT ${OUTPUTS}
 				COMMAND ${MKDIR_COMMANDS} ${COMMANDS}

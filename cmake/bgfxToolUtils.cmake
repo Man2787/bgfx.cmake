@@ -55,8 +55,10 @@ if(TARGET bgfx::bin2c)
 			OUTPUT_FILE ${ARG_OUTPUT_FILE}
 			ARRAY_NAME ${ARG_ARRAY_NAME}
 		)
+        get_filename_component(DIR ${ARG_OUTPUT_FILE} DIRECTORY)
 		add_custom_command(
 			OUTPUT ${ARG_OUTPUT_FILE} #
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${DIR}
 			COMMAND bgfx::bin2c ${CLI} #
 			MAIN_DEPENDENCY ${ARG_INPUT_FILE} #
 		)
